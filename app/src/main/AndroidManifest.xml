@@ -12,7 +12,6 @@
         <activity
             android:name="com.gideon.calorie_tracker.MainActivity"
             android:exported="true"
-            android:label="@string/app_name"
             android:theme="@style/Theme.CalorieTracker.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
