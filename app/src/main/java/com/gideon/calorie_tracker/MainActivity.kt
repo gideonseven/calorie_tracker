@@ -9,8 +9,11 @@ import androidx.navigation.compose.rememberNavController
 import com.gideon.calorie_tracker.navigation.navigate
 import com.gideon.calorie_tracker.ui.theme.CalorieTrackerTheme
 import com.gideon.core.navigation.Route
+import com.gideon.onboarding_presentation.gender.GenderScreen
 import com.gideon.onboarding_presentation.welcome.WelcomeScreen
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,7 +31,7 @@ class MainActivity : ComponentActivity() {
 
                     }
                     composable(Route.GENDER){
-
+                        GenderScreen(onNavigate = navController::navigate)
                     }
                     composable(Route.HEIGHT){
 
