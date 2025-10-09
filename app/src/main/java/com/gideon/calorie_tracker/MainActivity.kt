@@ -14,8 +14,10 @@ import androidx.navigation.compose.rememberNavController
 import com.gideon.calorie_tracker.navigation.navigate
 import com.gideon.calorie_tracker.ui.theme.CalorieTrackerTheme
 import com.gideon.core.navigation.Route
+import com.gideon.onboarding_presentation.activity.ActivityScreen
 import com.gideon.onboarding_presentation.age.AgeScreen
 import com.gideon.onboarding_presentation.gender.GenderScreen
+import com.gideon.onboarding_presentation.goal.GoalScreen
 import com.gideon.onboarding_presentation.height.HeightScreen
 import com.gideon.onboarding_presentation.weight.WeightScreen
 import com.gideon.onboarding_presentation.welcome.WelcomeScreen
@@ -68,10 +70,14 @@ class MainActivity : ComponentActivity() {
 
                         }
                         composable(Route.ACTIVITY) {
-
+                            ActivityScreen(
+                                onNavigate = navController::navigate
+                            )
                         }
                         composable(Route.GOAL) {
-
+                            GoalScreen(
+                                onNavigate = navController::navigate
+                            )
                         }
                         composable(Route.TRACKER_OVERVIEW) {
 
