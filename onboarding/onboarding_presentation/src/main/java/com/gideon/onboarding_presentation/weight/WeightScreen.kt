@@ -22,7 +22,6 @@ import com.gideon.core.util.UiEvent
 import com.gideon.core_ui.LocalSpacing
 import com.gideon.onboarding_presentation.components.ActionButton
 import com.gideon.onboarding_presentation.components.UnitTextField
-import com.gideon.onboarding_presentation.height.HeightViewModel
 
 @Composable
 fun WeightScreen(

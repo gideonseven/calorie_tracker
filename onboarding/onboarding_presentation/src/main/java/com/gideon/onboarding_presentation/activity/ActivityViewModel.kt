@@ -6,7 +6,6 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gideon.core.domain.model.ActivityLevel
-import com.gideon.core.domain.model.Gender
 import com.gideon.core.domain.preferences.Preferences
 import com.gideon.core.navigation.Route
 import com.gideon.core.util.UiEvent

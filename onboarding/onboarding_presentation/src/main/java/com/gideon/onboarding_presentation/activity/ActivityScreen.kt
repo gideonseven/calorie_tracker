@@ -21,7 +21,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.gideon.core.R
 import com.gideon.core.domain.model.ActivityLevel
-import com.gideon.core.domain.model.Gender
 import com.gideon.core.util.UiEvent
 import com.gideon.core_ui.LocalSpacing
 import com.gideon.onboarding_presentation.components.ActionButton
