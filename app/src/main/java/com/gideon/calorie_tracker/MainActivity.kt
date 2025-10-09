@@ -16,6 +16,8 @@ import com.gideon.calorie_tracker.ui.theme.CalorieTrackerTheme
 import com.gideon.core.navigation.Route
 import com.gideon.onboarding_presentation.age.AgeScreen
 import com.gideon.onboarding_presentation.gender.GenderScreen
+import com.gideon.onboarding_presentation.height.HeightScreen
+import com.gideon.onboarding_presentation.weight.WeightScreen
 import com.gideon.onboarding_presentation.welcome.WelcomeScreen
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -51,10 +53,16 @@ class MainActivity : ComponentActivity() {
                             GenderScreen(onNavigate = navController::navigate)
                         }
                         composable(Route.HEIGHT) {
-
+                            HeightScreen(
+                                scaffoldState = scaffoldState,
+                                onNavigate = navController::navigate
+                            )
                         }
                         composable(Route.WEIGHT) {
-
+                            WeightScreen(
+                                scaffoldState = scaffoldState,
+                                onNavigate = navController::navigate
+                            )
                         }
                         composable(Route.NUTRIENT_GOAL) {
 
