@@ -16,7 +16,7 @@ fun ActionButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    isEnable: Boolean = false,
+    isEnable: Boolean = true,
     textStyle: TextStyle = MaterialTheme.typography.button
 ){
 
