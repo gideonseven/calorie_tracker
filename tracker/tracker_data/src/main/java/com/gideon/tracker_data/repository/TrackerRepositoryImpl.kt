@@ -1,5 +1,6 @@
 package com.gideon.tracker_data.repository
 
+import android.annotation.SuppressLint
 import com.gideon.tracker_data.local.TrackerDao
 import com.gideon.tracker_data.mapper.toTrackableFood
 import com.gideon.tracker_data.mapper.toTrackedFood
@@ -47,6 +48,7 @@ class TrackerRepositoryImpl(
         dao.deleteTrackedFood(food.toTrackedFoodEntity())
     }
 
+    @SuppressLint("NewApi")
     override fun getFoodsForDate(localDate: LocalDate): Flow<List<TrackedFood>> {
         return dao.getFoodsForDate(
             day = localDate.dayOfMonth,

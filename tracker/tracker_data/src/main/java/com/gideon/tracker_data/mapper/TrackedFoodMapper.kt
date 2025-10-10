@@ -1,5 +1,6 @@
 package com.gideon.tracker_data.mapper
 
+import android.annotation.SuppressLint
 import android.os.Build
 import androidx.annotation.RequiresApi
 import com.gideon.tracker_data.local.entity.TrackedFoodEntity
@@ -7,7 +8,7 @@ import com.gideon.tracker_domain.model.MealType
 import com.gideon.tracker_domain.model.TrackedFood
 import java.time.LocalDate
 
-@RequiresApi(Build.VERSION_CODES.O)
+@SuppressLint("NewApi")
 fun TrackedFoodEntity.toTrackedFood(): TrackedFood {
     return TrackedFood(
         name = name,
@@ -23,7 +24,7 @@ fun TrackedFoodEntity.toTrackedFood(): TrackedFood {
     )
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
+@SuppressLint("NewApi")
 fun TrackedFood.toTrackedFoodEntity(): TrackedFoodEntity {
     return TrackedFoodEntity(
         name = name,
