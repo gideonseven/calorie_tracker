@@ -3,7 +3,7 @@ package com.gideon.calorie_tracker.di
 import android.app.Application
 import android.content.Context.MODE_PRIVATE
 import android.content.SharedPreferences
-import com.gideon.core.domain.DefaultPreferences
+import com.gideon.core.domain.preferences.DefaultPreferences
 import com.gideon.core.domain.preferences.Preferences
 import com.gideon.core.domain.use_case.FilterOutDigits
 import dagger.Module

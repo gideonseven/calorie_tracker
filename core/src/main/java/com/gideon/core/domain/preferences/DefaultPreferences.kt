@@ -1,11 +1,10 @@
-package com.gideon.core.domain
+package com.gideon.core.domain.preferences
 
 import android.content.SharedPreferences
 import com.gideon.core.domain.model.ActivityLevel
 import com.gideon.core.domain.model.Gender
 import com.gideon.core.domain.model.GoalType
 import com.gideon.core.domain.model.UserInfo
-import com.gideon.core.domain.preferences.Preferences
 
 class DefaultPreferences(
     private val sharedPref: SharedPreferences
@@ -64,6 +63,19 @@ class DefaultPreferences(
             .apply()
     }
 
+    override fun saveShouldShowOnboarding(shouldShow: Boolean) {
+        sharedPref.edit()
+            .putBoolean(Preferences.KEY_SHOULD_SHOW_ONBOARDING, shouldShow)
+            .apply()
+    }
+
+    override fun loadShouldShowOnboarding(): Boolean {
+        return sharedPref.getBoolean(
+            Preferences.KEY_SHOULD_SHOW_ONBOARDING,
+            true
+        )
+    }
+
     override fun loadUserInfo(): UserInfo {
         val age = sharedPref.getInt(Preferences.KEY_AGE, -1)
         val height = sharedPref.getInt(Preferences.KEY_HEIGHT, -1)
@@ -76,12 +88,12 @@ class DefaultPreferences(
         val fatRatio = sharedPref.getFloat(Preferences.KEY_FAT_RATIO, -1f)
 
         return UserInfo(
-            gender = Gender.fromString(genderString ?: "male"),
+            gender = Gender.Companion.fromString(genderString ?: "male"),
             age = age,
             weight = weight,
             height = height,
-            activityLevel = ActivityLevel.fromString(activityLevel ?: "medium"),
-            goalType = GoalType.fromString(goalType ?: "keep_weight"),
+            activityLevel = ActivityLevel.Companion.fromString(activityLevel ?: "medium"),
+            goalType = GoalType.Companion.fromString(goalType ?: "keep_weight"),
             proteinRatio = proteinRatio,
             fatRatio = fatRatio,
             carbRatio = carbRatio
