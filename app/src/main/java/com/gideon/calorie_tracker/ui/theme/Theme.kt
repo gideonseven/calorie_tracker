@@ -7,8 +7,15 @@ import androidx.compose.material.lightColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
+import com.gideon.core_ui.BrightGreen
+import com.gideon.core_ui.DarkGray
+import com.gideon.core_ui.DarkGreen
 import com.gideon.core_ui.Dimensions
+import com.gideon.core_ui.LightGray
 import com.gideon.core_ui.LocalSpacing
+import com.gideon.core_ui.MediumGray
+import com.gideon.core_ui.Orange
+import com.gideon.core_ui.TextWhite
 
 private val DarkColorPalette = darkColors(
     primary = BrightGreen,

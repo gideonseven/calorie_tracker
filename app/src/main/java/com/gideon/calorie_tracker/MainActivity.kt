@@ -22,6 +22,7 @@ import com.gideon.onboarding_presentation.height.HeightScreen
 import com.gideon.onboarding_presentation.nutrient_goal.NutrientGoalScreen
 import com.gideon.onboarding_presentation.weight.WeightScreen
 import com.gideon.onboarding_presentation.welcome.WelcomeScreen
+import com.gideon.tracker_presentation.tracker_overview.TrackerOverviewScreen
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -84,7 +85,10 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         composable(Route.TRACKER_OVERVIEW) {
-
+                            TrackerOverviewScreen(
+                                onNavigation =
+                                    navController::navigate
+                            )
                         }
                         composable(Route.SEARCH) {
 

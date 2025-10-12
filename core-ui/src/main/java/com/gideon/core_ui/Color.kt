@@ -1,4 +1,4 @@
-package com.gideon.calorie_tracker.ui.theme
+package com.gideon.core_ui
 
 import androidx.compose.ui.graphics.Color
 
