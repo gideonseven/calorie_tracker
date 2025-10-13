@@ -50,7 +50,6 @@ fun SearchScreen(
                     )
                     keyboardController?.hide()
                 }
-
                 is UiEvent.NavigateUp -> onNavigateUp()
                 else -> Unit
             }

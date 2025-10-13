@@ -23,7 +23,7 @@ class TrackFood(
                 protein = ((food.proteinPer100g / 100f) * amount).roundToInt(),
                 fat = ((food.fatPer100g / 100f) * amount).roundToInt(),
                 calories = ((food.caloriesPer100g / 100f) * amount).roundToInt(),
-                imageUrl = food.image,
+                imageUrl = food.imageUrl,
                 mealType = mealType,
                 amount = amount,
                 date = date,

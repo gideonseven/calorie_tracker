@@ -33,18 +33,18 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.LastBaseline
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.annotation.ExperimentalCoilApi
 import coil.compose.rememberImagePainter
 import com.gideon.core.R
 import com.gideon.core_ui.LocalSpacing
 import com.gideon.tracker_presentation.components.NutrientInfo
 
+@ExperimentalCoilApi
 @Composable
 fun TrackableFoodItem(
     trackableFoodUiState: TrackableFoodUiState,
@@ -77,7 +77,7 @@ fun TrackableFoodItem(
             ) {
                 Image(
                     painter = rememberImagePainter(
-                        data = food.image,
+                        data = food.imageUrl,
                         builder = {
                             crossfade(true)
                             error(R.drawable.ic_burger)
@@ -172,9 +172,6 @@ fun TrackableFoodItem(
                             )
                             .alignBy(LastBaseline)
                             .padding(spacing.spaceMedium)
-                            .semantics {
-                                contentDescription = "Amount"
-                            }
                     )
                     Spacer(modifier = Modifier.width(spacing.spaceExtraSmall))
                     Text(

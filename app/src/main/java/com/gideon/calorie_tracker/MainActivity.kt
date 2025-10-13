@@ -53,7 +53,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     NavHost(
                         navController = navController,
-                        startDestination = if (shouldShowOnboarding) {
+                        startDestination = if(shouldShowOnboarding) {
                             Route.WELCOME
                         } else Route.TRACKER_OVERVIEW
                     ) {
