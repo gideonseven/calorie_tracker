@@ -5,7 +5,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.*
+import androidx.compose.material.Scaffold
+import androidx.compose.material.rememberScaffoldState
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavType
@@ -14,9 +15,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import coil.annotation.ExperimentalCoilApi
+import com.gideon.calorie_tracker.navigation.Route
 import com.gideon.calorie_tracker.ui.theme.CalorieTrackerTheme
 import com.gideon.core.domain.preferences.Preferences
-import com.gideon.calorie_tracker.navigation.Route
 import com.gideon.onboarding_presentation.activity.ActivityScreen
 import com.gideon.onboarding_presentation.age.AgeScreen
 import com.gideon.onboarding_presentation.gender.GenderScreen
