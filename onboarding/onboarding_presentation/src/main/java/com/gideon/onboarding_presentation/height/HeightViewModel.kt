@@ -8,7 +8,6 @@ import androidx.lifecycle.viewModelScope
 import com.gideon.core.R
 import com.gideon.core.domain.preferences.Preferences
 import com.gideon.core.domain.use_case.FilterOutDigits
-import com.gideon.core.navigation.Route
 import com.gideon.core.util.UiEvent
 import com.gideon.core.util.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -21,7 +20,8 @@ import javax.inject.Inject
 class HeightViewModel @Inject constructor(
     private val preferences: Preferences,
     private val filterOutDigits: FilterOutDigits
-) : ViewModel() {
+): ViewModel() {
+
     var height by mutableStateOf("180")
         private set
 
@@ -29,23 +29,23 @@ class HeightViewModel @Inject constructor(
     val uiEvent = _uiEvent.receiveAsFlow()
 
     fun onHeightEnter(height: String) {
-        if (height.length <= 3) {
+        if(height.length <= 3) {
             this.height = filterOutDigits(height)
         }
     }
 
     fun onNextClick() {
         viewModelScope.launch {
-            val heightNumber = height.toIntOrNull() ?: run {
+            val heightNumber = height.toIntOrNull() ?: kotlin.run {
                 _uiEvent.send(
-                    UiEvent.ShowSnackBar(
+                    UiEvent.ShowSnackbar(
                         UiText.StringResource(R.string.error_height_cant_be_empty)
                     )
                 )
                 return@launch
             }
             preferences.saveHeight(heightNumber)
-            _uiEvent.send(UiEvent.Navigate(Route.WEIGHT))
+            _uiEvent.send(UiEvent.Success)
         }
     }
 }

@@ -28,20 +28,18 @@ import com.gideon.onboarding_presentation.components.SelectableButton
 
 @Composable
 fun ActivityScreen(
-    onNavigate: (UiEvent.Navigate) -> Unit,
+    onNextClick: () -> Unit,
     viewModel: ActivityViewModel = hiltViewModel()
 ) {
-
     val spacing = LocalSpacing.current
     LaunchedEffect(key1 = true) {
         viewModel.uiEvent.collect { event ->
             when (event) {
-                is UiEvent.Navigate -> onNavigate(event)
+                is UiEvent.Success -> onNextClick()
                 else -> Unit
             }
         }
     }
-
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -57,7 +55,6 @@ fun ActivityScreen(
                 style = MaterialTheme.typography.h3
             )
             Spacer(modifier = Modifier.height(spacing.spaceMedium))
-
             Row {
                 SelectableButton(
                     text = stringResource(id = R.string.low),
@@ -99,7 +96,6 @@ fun ActivityScreen(
                 )
             }
         }
-
         ActionButton(
             text = stringResource(id = R.string.next),
             onClick = viewModel::onNextClick,

@@ -8,7 +8,6 @@ import androidx.lifecycle.viewModelScope
 import com.gideon.core.R
 import com.gideon.core.domain.preferences.Preferences
 import com.gideon.core.domain.use_case.FilterOutDigits
-import com.gideon.core.navigation.Route
 import com.gideon.core.util.UiEvent
 import com.gideon.core.util.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -21,7 +20,8 @@ import javax.inject.Inject
 class AgeViewModel @Inject constructor(
     private val preferences: Preferences,
     private val filterOutDigits: FilterOutDigits
-) : ViewModel() {
+): ViewModel() {
+
     var age by mutableStateOf("20")
         private set
 
@@ -29,7 +29,7 @@ class AgeViewModel @Inject constructor(
     val uiEvent = _uiEvent.receiveAsFlow()
 
     fun onAgeEnter(age: String) {
-        if (age.length <= 3) {
+        if(age.length <= 3) {
             this.age = filterOutDigits(age)
         }
     }
@@ -38,14 +38,14 @@ class AgeViewModel @Inject constructor(
         viewModelScope.launch {
             val ageNumber = age.toIntOrNull() ?: kotlin.run {
                 _uiEvent.send(
-                    UiEvent.ShowSnackBar(
+                    UiEvent.ShowSnackbar(
                         UiText.StringResource(R.string.error_age_cant_be_empty)
                     )
                 )
                 return@launch
             }
             preferences.saveAge(ageNumber)
-            _uiEvent.send(UiEvent.Navigate(Route.HEIGHT))
+            _uiEvent.send(UiEvent.Success)
         }
     }
 }

@@ -7,8 +7,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gideon.core.R
 import com.gideon.core.domain.preferences.Preferences
-import com.gideon.core.domain.use_case.FilterOutDigits
-import com.gideon.core.navigation.Route
 import com.gideon.core.util.UiEvent
 import com.gideon.core.util.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -20,8 +18,8 @@ import javax.inject.Inject
 @HiltViewModel
 class WeightViewModel @Inject constructor(
     private val preferences: Preferences,
-    private val filterOutDigits: FilterOutDigits
-) : ViewModel() {
+): ViewModel() {
+
     var weight by mutableStateOf("80.0")
         private set
 
@@ -29,23 +27,23 @@ class WeightViewModel @Inject constructor(
     val uiEvent = _uiEvent.receiveAsFlow()
 
     fun onWeightEnter(weight: String) {
-        if (weight.length <= 5) {
+        if(weight.length <= 5) {
             this.weight = weight
         }
     }
 
     fun onNextClick() {
         viewModelScope.launch {
-            val weightNumber = weight.toFloatOrNull() ?: run {
+            val weightNumber = weight.toFloatOrNull() ?: kotlin.run {
                 _uiEvent.send(
-                    UiEvent.ShowSnackBar(
+                    UiEvent.ShowSnackbar(
                         UiText.StringResource(R.string.error_weight_cant_be_empty)
                     )
                 )
                 return@launch
             }
             preferences.saveWeight(weightNumber)
-            _uiEvent.send(UiEvent.Navigate(Route.ACTIVITY))
+            _uiEvent.send(UiEvent.Success)
         }
     }
 }

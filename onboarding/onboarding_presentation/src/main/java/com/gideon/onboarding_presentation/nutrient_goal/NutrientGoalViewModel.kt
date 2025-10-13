@@ -7,7 +7,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gideon.core.domain.preferences.Preferences
 import com.gideon.core.domain.use_case.FilterOutDigits
-import com.gideon.core.navigation.Route
 import com.gideon.core.util.UiEvent
 import com.gideon.onboarding_domain.use_case.ValidateNutrients
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -21,7 +20,8 @@ class NutrientGoalViewModel @Inject constructor(
     private val preferences: Preferences,
     private val filterOutDigits: FilterOutDigits,
     private val validateNutrients: ValidateNutrients
-) : ViewModel() {
+): ViewModel() {
+
     var state by mutableStateOf(NutrientGoalState())
         private set
 
@@ -29,46 +29,40 @@ class NutrientGoalViewModel @Inject constructor(
     val uiEvent = _uiEvent.receiveAsFlow()
 
     fun onEvent(event: NutrientGoalEvent) {
-        when (event) {
+        when(event) {
             is NutrientGoalEvent.OnCarbRatioEnter -> {
                 state = state.copy(
                     carbsRatio = filterOutDigits(event.ratio)
                 )
             }
-
             is NutrientGoalEvent.OnProteinRatioEnter -> {
                 state = state.copy(
                     proteinRatio = filterOutDigits(event.ratio)
                 )
             }
-
             is NutrientGoalEvent.OnFatRatioEnter -> {
                 state = state.copy(
                     fatRatio = filterOutDigits(event.ratio)
                 )
             }
-
             is NutrientGoalEvent.OnNextClick -> {
-
                 val result = validateNutrients(
                     carbsRatioText = state.carbsRatio,
                     proteinRatioText = state.proteinRatio,
                     fatRatioText = state.fatRatio
                 )
-
-                when (result) {
+                when(result) {
                     is ValidateNutrients.Result.Success -> {
                         preferences.saveCarbRatio(result.carbsRatio)
                         preferences.saveProteinRatio(result.proteinRatio)
                         preferences.saveFatRatio(result.fatRatio)
                         viewModelScope.launch {
-                            _uiEvent.send(UiEvent.Navigate(Route.TRACKER_OVERVIEW))
+                            _uiEvent.send(UiEvent.Success)
                         }
                     }
-
                     is ValidateNutrients.Result.Error -> {
                         viewModelScope.launch {
-                            _uiEvent.send(UiEvent.ShowSnackBar(result.message))
+                            _uiEvent.send(UiEvent.ShowSnackbar(result.message))
                         }
                     }
                 }

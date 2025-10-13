@@ -26,27 +26,24 @@ import com.gideon.onboarding_presentation.components.UnitTextField
 @Composable
 fun HeightScreen(
     scaffoldState: ScaffoldState,
-    onNavigate: (UiEvent.Navigate) -> Unit,
+    onNextClick: () -> Unit,
     viewModel: HeightViewModel = hiltViewModel()
 ) {
-
     val spacing = LocalSpacing.current
     val context = LocalContext.current
-
     LaunchedEffect(key1 = true) {
         viewModel.uiEvent.collect { event ->
             when (event) {
-                is UiEvent.Navigate -> onNavigate(event)
-                is UiEvent.ShowSnackBar ->
+                is UiEvent.Success -> onNextClick()
+                is UiEvent.ShowSnackbar -> {
                     scaffoldState.snackbarHostState.showSnackbar(
                         message = event.message.asString(context)
                     )
-
+                }
                 else -> Unit
             }
         }
     }
-
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -68,7 +65,6 @@ fun HeightScreen(
                 unit = stringResource(id = R.string.cm)
             )
         }
-
         ActionButton(
             text = stringResource(id = R.string.next),
             onClick = viewModel::onNextClick,

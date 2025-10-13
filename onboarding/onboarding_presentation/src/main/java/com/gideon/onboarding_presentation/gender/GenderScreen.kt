@@ -28,20 +28,18 @@ import com.gideon.onboarding_presentation.components.SelectableButton
 
 @Composable
 fun GenderScreen(
-    onNavigate: (UiEvent.Navigate) -> Unit,
+    onNextClick: () -> Unit,
     viewModel: GenderViewModel = hiltViewModel()
 ) {
-
     val spacing = LocalSpacing.current
     LaunchedEffect(key1 = true) {
         viewModel.uiEvent.collect { event ->
             when (event) {
-                is UiEvent.Navigate -> onNavigate(event)
+                is UiEvent.Success -> onNextClick()
                 else -> Unit
             }
         }
     }
-
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -54,10 +52,9 @@ fun GenderScreen(
         ) {
             Text(
                 text = stringResource(id = R.string.whats_your_gender),
-
-                )
+                style = MaterialTheme.typography.h3
+            )
             Spacer(modifier = Modifier.height(spacing.spaceMedium))
-
             Row {
                 SelectableButton(
                     text = stringResource(id = R.string.male),
@@ -86,7 +83,6 @@ fun GenderScreen(
                 )
             }
         }
-
         ActionButton(
             text = stringResource(id = R.string.next),
             onClick = viewModel::onNextClick,

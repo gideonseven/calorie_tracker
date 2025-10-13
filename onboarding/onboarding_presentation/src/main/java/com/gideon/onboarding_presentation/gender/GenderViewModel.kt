@@ -7,7 +7,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gideon.core.domain.model.Gender
 import com.gideon.core.domain.preferences.Preferences
-import com.gideon.core.navigation.Route
 import com.gideon.core.util.UiEvent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -18,7 +17,8 @@ import javax.inject.Inject
 @HiltViewModel
 class GenderViewModel @Inject constructor(
     private val preferences: Preferences
-) : ViewModel() {
+): ViewModel() {
+
     var selectedGender by mutableStateOf<Gender>(Gender.Male)
         private set
 
@@ -32,7 +32,7 @@ class GenderViewModel @Inject constructor(
     fun onNextClick() {
         viewModelScope.launch {
             preferences.saveGender(selectedGender)
-            _uiEvent.send(UiEvent.Navigate(Route.AGE))
+            _uiEvent.send(UiEvent.Success)
         }
     }
 }

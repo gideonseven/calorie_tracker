@@ -28,20 +28,18 @@ import com.gideon.onboarding_presentation.components.SelectableButton
 
 @Composable
 fun GoalScreen(
-    onNavigate: (UiEvent.Navigate) -> Unit,
+    onNextClick: () -> Unit,
     viewModel: GoalViewModel = hiltViewModel()
 ) {
-
     val spacing = LocalSpacing.current
     LaunchedEffect(key1 = true) {
         viewModel.uiEvent.collect { event ->
             when (event) {
-                is UiEvent.Navigate -> onNavigate(event)
+                is UiEvent.Success -> onNextClick()
                 else -> Unit
             }
         }
     }
-
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -57,7 +55,6 @@ fun GoalScreen(
                 style = MaterialTheme.typography.h3
             )
             Spacer(modifier = Modifier.height(spacing.spaceMedium))
-
             Row {
                 SelectableButton(
                     text = stringResource(id = R.string.lose),
@@ -65,7 +62,7 @@ fun GoalScreen(
                     color = MaterialTheme.colors.primaryVariant,
                     selectedTextColor = Color.White,
                     onClick = {
-                        viewModel.onActivityLevelSelect(GoalType.LoseWeight)
+                        viewModel.onGoalTypeSelect(GoalType.LoseWeight)
                     },
                     textStyle = MaterialTheme.typography.button.copy(
                         fontWeight = FontWeight.Normal
@@ -78,7 +75,7 @@ fun GoalScreen(
                     color = MaterialTheme.colors.primaryVariant,
                     selectedTextColor = Color.White,
                     onClick = {
-                        viewModel.onActivityLevelSelect(GoalType.KeepWeight)
+                        viewModel.onGoalTypeSelect(GoalType.KeepWeight)
                     },
                     textStyle = MaterialTheme.typography.button.copy(
                         fontWeight = FontWeight.Normal
@@ -91,7 +88,7 @@ fun GoalScreen(
                     color = MaterialTheme.colors.primaryVariant,
                     selectedTextColor = Color.White,
                     onClick = {
-                        viewModel.onActivityLevelSelect(GoalType.GainWeight)
+                        viewModel.onGoalTypeSelect(GoalType.GainWeight)
                     },
                     textStyle = MaterialTheme.typography.button.copy(
                         fontWeight = FontWeight.Normal
@@ -99,7 +96,6 @@ fun GoalScreen(
                 )
             }
         }
-
         ActionButton(
             text = stringResource(id = R.string.next),
             onClick = viewModel::onNextClick,

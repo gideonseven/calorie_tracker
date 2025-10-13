@@ -1,4 +1,4 @@
-package com.gideon.core.navigation
+package com.gideon.calorie_tracker.navigation
 
 object Route {
     const val WELCOME = "welcome"
