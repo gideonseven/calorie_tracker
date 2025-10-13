@@ -26,8 +26,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import com.gideon.core_ui.LocalSpacing
 import com.gideon.core.R
+import com.gideon.core_ui.LocalSpacing
 
 @Composable
 fun SearchTextField(

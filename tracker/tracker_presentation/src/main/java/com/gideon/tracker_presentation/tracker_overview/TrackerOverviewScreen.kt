@@ -1,19 +1,26 @@
 package com.gideon.tracker_presentation.tracker_overview
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.annotation.ExperimentalCoilApi
-import com.gideon.core.util.UiEvent
-import com.gideon.core_ui.LocalSpacing
 import com.gideon.core.R
-import com.gideon.tracker_presentation.tracker_overview.components.*
+import com.gideon.core_ui.LocalSpacing
+import com.gideon.tracker_presentation.tracker_overview.components.AddButton
+import com.gideon.tracker_presentation.tracker_overview.components.DaySelector
+import com.gideon.tracker_presentation.tracker_overview.components.ExpandableMeal
+import com.gideon.tracker_presentation.tracker_overview.components.NutrientsHeader
+import com.gideon.tracker_presentation.tracker_overview.components.TrackedFoodItem
 
 @ExperimentalCoilApi
 @Composable

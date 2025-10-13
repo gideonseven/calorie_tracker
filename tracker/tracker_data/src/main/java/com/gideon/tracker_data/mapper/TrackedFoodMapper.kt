@@ -1,8 +1,6 @@
 package com.gideon.tracker_data.mapper
 
 import android.annotation.SuppressLint
-import android.os.Build
-import androidx.annotation.RequiresApi
 import com.gideon.tracker_data.local.entity.TrackedFoodEntity
 import com.gideon.tracker_domain.model.MealType
 import com.gideon.tracker_domain.model.TrackedFood
