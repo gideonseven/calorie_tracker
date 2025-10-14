@@ -74,13 +74,13 @@ CalorieTracker/
 ---
 
 ## Screenshots
-| Screen            | File                                                                | Description                                       |
-|-------------------|---------------------------------------------------------------------|---------------------------------------------------|
-| Onboarding        | <img src ="screenshots/onboarding.png" width"250" height="500">     | Onboarding Profile Steps                          |
-| MainScreen Empty  | <img src ="screenshots/main_default.png" width"250" height="500">   | MainScreen Default                                |
-| Search Food       | <img src ="screenshots/search.png" width"250" height="500">         | Search Food                                       |
-| MainScreen Filled | <img src ="screenshots/main_populated.png" width"250" height="500"> | Populated Data on MainScreen                      |
----
+
+| Screen              | File                                                                                         | Description                 |
+|---------------------|-----------------------------------------------------------------------------------------------|-----------------------------|
+| Onboarding          | <img src="./screenshots/onboarding.png" width="250" height="500" alt="Onboarding">           | Onboarding Profile Steps    |
+| MainScreen Empty    | <img src="./screenshots/main_default.png" width="250" height="500" alt="MainScreen Empty">   | MainScreen Default          |
+| Search Food         | <img src="./screenshots/search.png" width="250" height="500" alt="Search Food">              | Search Food                 |
+| MainScreen Filled   | <img src="./screenshots/main_populated.png" width="250" height="500" alt="MainScreen Filled">| Populated Data on MainScreen|
 
 ## Future Improvements
 - Optimize support on End to End Test.
