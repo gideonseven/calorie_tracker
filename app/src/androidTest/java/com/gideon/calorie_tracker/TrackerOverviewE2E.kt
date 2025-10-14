@@ -6,24 +6,17 @@ import androidx.compose.material.Scaffold
 import androidx.compose.material.rememberScaffoldState
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.printToLog
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.room.Delete
 import coil.annotation.ExperimentalCoilApi
+import com.google.common.truth.Truth.assertThat
 import com.gideon.calorie_tracker.navigation.Route
 import com.gideon.calorie_tracker.repository.TrackerRepositoryFake
 import com.gideon.calorie_tracker.ui.theme.CalorieTrackerTheme
@@ -34,17 +27,11 @@ import com.gideon.core.domain.model.UserInfo
 import com.gideon.core.domain.preferences.Preferences
 import com.gideon.core.domain.use_case.FilterOutDigits
 import com.gideon.tracker_domain.model.TrackableFood
-import com.gideon.tracker_domain.use_case.CalculateMealNutrients
-import com.gideon.tracker_domain.use_case.DeleteTrackedFood
-import com.gideon.tracker_domain.use_case.GetFoodsForDate
-import com.gideon.tracker_domain.use_case.SearchFood
-import com.gideon.tracker_domain.use_case.TrackFood
-import com.gideon.tracker_domain.use_case.TrackerUseCases
+import com.gideon.tracker_domain.use_case.*
 import com.gideon.tracker_presentation.search.SearchScreen
 import com.gideon.tracker_presentation.search.SearchViewModel
 import com.gideon.tracker_presentation.tracker_overview.TrackerOverviewScreen
 import com.gideon.tracker_presentation.tracker_overview.TrackerOverviewViewModel
-import com.google.common.truth.Truth.assertThat
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import io.mockk.InternalPlatformDsl.toStr
@@ -231,7 +218,7 @@ class TrackerOverviewE2E {
                 .currentDestination
                 ?.route
                 ?.startsWith(Route.TRACKER_OVERVIEW)
-        )
+        ).isTrue()
 
         composeRule
             .onAllNodesWithText(expectedCarbs.toStr())

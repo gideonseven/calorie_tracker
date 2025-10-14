@@ -2,7 +2,7 @@ object Testing {
     private const val junitVersion = "4.13.2"
     const val junit4 = "junit:junit:$junitVersion"
 
-    private const val junitAndroidExtVersion = "1.1.3"
+    private const val junitAndroidExtVersion = "1.1.5"
     const val junitAndroidExt = "androidx.test.ext:junit:$junitAndroidExtVersion"
 
     private const val coroutinesTestVersion = "1.5.1"
@@ -26,6 +26,15 @@ object Testing {
 
     const val hiltTesting = "com.google.dagger:hilt-android-testing:${DaggerHilt.version}"
 
-    private const val testRunnerVersion = "1.4.0"
+    private const val testRunnerVersion = "1.5.2"
     const val testRunner = "androidx.test:runner:$testRunnerVersion"
+
+    private const val testCoreVersion = "1.5.0"
+    const val testCore = "androidx.test:core-ktx:$testCoreVersion"
+
+    private const val testRuleVersion = "1.5.0"
+    const val testRule = "androidx.test:rules:$testRuleVersion"
+
+    private const val testEspressoCoreVersion = "3.5.1"
+    const val testEspressoCore = "androidx.test.espresso:espresso-core:$testEspressoCoreVersion"
 }

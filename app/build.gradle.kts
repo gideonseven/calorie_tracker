@@ -27,9 +27,10 @@ android {
             isMinifyEnabled = false
         }
     }
-       compileOptions {
-           sourceCompatibility = JavaVersion.VERSION_17
-           targetCompatibility = JavaVersion.VERSION_17
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true  // Add this
     }
     kotlinOptions {
         jvmTarget = "17"
@@ -53,12 +54,19 @@ android {
             excludes += "/META-INF/LGPL2.1"
         }
     }
+    // Correct syntax for Kotlin DSL
+    lint {
+        disable.add("NewApi")  // Use double quotes and .add()
+    }
 }
 // 👉 toolchain must be TOP-LEVEL and match 17
 kotlin {
     jvmToolchain(17)
 }
+
 dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
+
     implementation(Compose.compiler)
     implementation(Compose.ui)
     implementation(Compose.uiToolingPreview)
@@ -106,7 +114,11 @@ dependencies {
     testImplementation(Testing.mockWebServer)
 
     androidTestImplementation(Testing.junit4)
+    androidTestImplementation(Testing.testCore)
+    androidTestImplementation(Testing.testRunner)
+    androidTestImplementation(Testing.testRule)
     androidTestImplementation(Testing.junitAndroidExt)
+    androidTestImplementation(Testing.testEspressoCore)
     androidTestImplementation(Testing.truth)
     androidTestImplementation(Testing.coroutines)
     androidTestImplementation(Testing.turbine)
@@ -115,5 +127,4 @@ dependencies {
     androidTestImplementation(Testing.mockWebServer)
     androidTestImplementation(Testing.hiltTesting)
     kaptAndroidTest(DaggerHilt.hiltCompiler)
-    androidTestImplementation(Testing.testRunner)
 }
