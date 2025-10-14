@@ -1,7 +1,7 @@
 # Calorie Tracker
 
 ## Project Overview
-Calorie Tracker is an Android app that helps users plan daily nutrition and track meals against personalised goals. This Project is based on: [Philip Lackner] (https://www.youtube.com/PhilippLackner). The app guides first-time users through an onboarding flow (gender, age, height, weight, activity level, goal type, and macro ratios) and then presents a daily overview where meals can be logged, edited, and reviewed. Food search pulls product data from a public open database, and tracking uses a local Room database for offline reliability.
+Calorie Tracker is an Android app that helps users plan daily nutrition and track meals against personalised goals. This Project is based on: [Philip Lackner](https://www.youtube.com/PhilippLackner). The app guides first-time users through an onboarding flow (gender, age, height, weight, activity level, goal type, and macro ratios) and then presents a daily overview where meals can be logged, edited, and reviewed. Food search pulls product data from a public open database, and tracking uses a local Room database for offline reliability.
 
 ---
 
