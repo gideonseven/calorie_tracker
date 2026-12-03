@@ -7,13 +7,13 @@ plugins {
 
 android {
     namespace = "com.gideon.calorie_tracker"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.gideon.calorie_tracker"
         minSdk = 24
-        targetSdk = 34
-        versionCode = 1
+        targetSdk = 36
+        versionCode = 90001
         versionName = "1.0"
 
         testInstrumentationRunner = "com.gideon.calorie_tracker.HiltTestRunner"
